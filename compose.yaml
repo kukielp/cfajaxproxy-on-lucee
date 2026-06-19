@@ -1,0 +1,15 @@
+# Start Lucee 7 with the Ajax Extension pre-installed.
+#   cp .env.example .env   # set an admin password
+#   docker compose up
+services:
+  lucee:
+    build: .
+    ports:
+      - "8888:8888"
+    environment:
+      # Read from .env (Compose loads it automatically). Errors out if unset.
+      LUCEE_ADMIN_PASSWORD: ${LUCEE_ADMIN_PASSWORD:?copy .env.example to .env and set a password}
+    volumes:
+      # Your CFML lives here — edit and refresh, no rebuild
+      - ./www:/var/www
+    restart: unless-stopped
